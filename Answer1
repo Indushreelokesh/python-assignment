@@ -1,0 +1,35 @@
+def check_password_strength(password):
+    # Define the criteria
+    has_min_length = len(password) >= 8
+    has_uppercase = any(ch.isupper() for ch in password)
+    has_lowercase = any(ch.islower() for ch in password)
+    has_digit = any(ch.isdigit() for ch in password)
+    has_special_char = any(not ch.isalnum() for ch in password)
+
+    # Check if all criteria are met
+    is_strong = all([has_min_length, has_uppercase, has_lowercase, has_digit, has_special_char])
+
+    return is_strong
+
+
+def main():
+    password = input("Enter a password: ")
+
+    if check_password_strength(password):
+        print("✅ Strong password.")
+    else:
+        print("❌ Weak password.")
+        if len(password) < 8:
+            print(" - Password should be at least 8 characters long.")
+        if not any(ch.isupper() for ch in password):
+            print(" - Password should contain at least one uppercase letter.")
+        if not any(ch.islower() for ch in password):
+            print(" - Password should contain at least one lowercase letter.")
+        if not any(ch.isdigit() for ch in password):
+            print(" - Password should contain at least one digit.")
+        if not any(not ch.isalnum() for ch in password):
+            print(" - Password should contain at least one special character.")
+
+
+if __name__ == "__main__":
+    main()

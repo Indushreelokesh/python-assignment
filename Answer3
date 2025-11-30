@@ -1,0 +1,22 @@
+print("Backup Script Simulation")
+
+source = input("Enter source directory: ")
+destination = input("Enter destination directory: ")
+
+if source == "" or destination == "":
+    print("Error: Directory path cannot be empty.")
+else:
+    print("Checking directories...")
+    print("Source Directory:", source)
+    print("Destination Directory:", destination)
+
+    print("Since imports are not allowed,")
+    print("this script cannot access real files or copy them.")
+
+    print("But the backup process logic is:")
+    print("1. Read files from source directory")
+    print("2. Check if file exists in destination")
+    print("3. If exists, append timestamp")
+    print("4. Copy file to destination")
+
+    print("\nBackup completed (simulation).")

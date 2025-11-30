@@ -1,0 +1,33 @@
+import subprocess
+
+def get_cpu_usage():
+    # Run the Windows typeperf command
+    result = subprocess.run(
+        ['typeperf', '"\\Processor(_Total)\\% Processor Time"', '-sc', '1'],
+        capture_output=True,
+        text=True
+    )
+
+    # Output looks like:
+    # "06/13/2025 14:22:34.123","15.234567"
+
+    for line in result.stdout.splitlines():
+        if line.startswith('"'):
+            cpu_value = line.split('","')[1].replace('"', '')
+            return float(cpu_value)
+
+    return 0.0
+
+
+def monitor_cpu(threshold=80):
+    print("Monitoring CPU usage on Windows...\n")
+
+    while True:
+        usage = get_cpu_usage()
+
+        if usage > threshold:
+            print(f"Alert! CPU usage exceeds {threshold}% : {usage:.2f}%")
+        # No sleep as you requested
+
+
+monitor_cpu(80)
